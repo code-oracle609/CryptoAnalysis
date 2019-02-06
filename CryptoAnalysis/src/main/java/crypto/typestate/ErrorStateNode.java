@@ -8,21 +8,8 @@ import typestate.finiteautomata.State;
 
 public class ErrorStateNode implements State {
 
-	private Collection<SootMethod> expectedCalls;
-	private boolean report;
 
-	public ErrorStateNode(Collection<SootMethod> expectedCalls) {
-		this.expectedCalls = expectedCalls;
-		this.report = true;
-	}
-
-	public ErrorStateNode(boolean b) {
-		this.expectedCalls = Collections.emptySet();
-		this.report = false;
-	}
-
-	public Collection<SootMethod> getExpectedCalls() {
-		return expectedCalls;
+	public ErrorStateNode() {
 	}
 	@Override
 	public boolean isErrorState() {
@@ -39,10 +26,6 @@ public class ErrorStateNode implements State {
 		return false;
 	}
 
-	public boolean isReport() {
-		return report;
-	}
-	
 	@Override
 	public String toString() {
 		return "ERR";
