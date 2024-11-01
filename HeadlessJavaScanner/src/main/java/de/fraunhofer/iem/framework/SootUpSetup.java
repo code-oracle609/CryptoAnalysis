@@ -2,14 +2,18 @@ package de.fraunhofer.iem.framework;
 
 import boomerang.scene.CallGraph;
 import crypto.rules.CrySLRule;
-import de.fraunhofer.iem.scanner.AnalysisSettings;
+import de.fraunhofer.iem.scanner.ScannerSettings;
 
 import java.util.Collection;
 
-public class SootUpSetup implements FrameworkSetup {
+public class SootUpSetup extends FrameworkSetup {
+
+    public SootUpSetup(String applicationPath, ScannerSettings.CallGraphAlgorithm algorithm) {
+        super(applicationPath, algorithm);
+    }
 
     @Override
-    public void initializeFramework(String applicationPath, AnalysisSettings.CallGraphAlgorithm algorithm) {
+    public void initializeFramework() {
         throw new RuntimeException("Not implemented");
     }
 
