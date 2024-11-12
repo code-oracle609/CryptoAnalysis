@@ -6,7 +6,7 @@ on:
     types: [opened, reopened]
 
 jobs:
-  # Builds the project in ubuntu, this name has to be equal to the one in the merge queue
+  # This name has to be equal to the one in the merge queue
   build-and-test-analysis:
     runs-on: ubuntu-latest
     steps:
