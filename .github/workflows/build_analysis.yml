@@ -6,10 +6,9 @@ on:
     types: [opened, reopened]
 
 jobs:
-  # Builds the project in ubuntu
-  build:
+  # This name has to be equal to the one in the merge queue
+  build-and-test-analysis:
     runs-on: ubuntu-latest
-    name: Project build in ubuntu-latest
     steps:
       - name: Checkout source code
         uses: actions/checkout@v4
