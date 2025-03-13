@@ -1,30 +1,21 @@
 package crypto.extractparameter;
 
-import boomerang.DefaultBoomerangOptions;
-import boomerang.scene.AllocVal;
-import boomerang.scene.DeclaredMethod;
-import boomerang.scene.InvokeExpr;
-import boomerang.scene.Method;
-import boomerang.scene.Statement;
-import boomerang.scene.Type;
-import boomerang.scene.Val;
-import boomerang.scene.sparse.SparseCFGCache;
+import boomerang.options.IAllocationSite;
+import boomerang.scope.AllocVal;
+import boomerang.scope.DeclaredMethod;
+import boomerang.scope.InvokeExpr;
+import boomerang.scope.Method;
+import boomerang.scope.Statement;
+import boomerang.scope.Type;
+import boomerang.scope.Val;
 import crypto.extractparameter.transformation.OperatorTransformation;
 import crypto.extractparameter.transformation.Transformation;
 import java.util.Optional;
 
-public class ExtendedBoomerangOptions extends DefaultBoomerangOptions {
-
-    private final int timeout;
-    private final SparseCFGCache.SparsificationStrategy strategy;
-
-    public ExtendedBoomerangOptions(int timeout, SparseCFGCache.SparsificationStrategy strategy) {
-        this.timeout = timeout;
-        this.strategy = strategy;
-    }
+public class ExtractParameterAllocationSite implements IAllocationSite {
 
     @Override
-    public Optional<AllocVal> getAllocationVal(Method m, Statement stmt, Val fact) {
+    public Optional<AllocVal> getAllocationSite(Method m, Statement stmt, Val fact) {
         /* Constructors are not assignments; they are simple invoke statements. Therefore, we
          * have to check if we have a corresponding transformation separately.
          */
@@ -42,7 +33,7 @@ public class ExtendedBoomerangOptions extends DefaultBoomerangOptions {
             }
         }
 
-        if (!stmt.isAssign()) {
+        if (!stmt.isAssignStmt()) {
             return Optional.empty();
         }
 
@@ -101,8 +92,7 @@ public class ExtendedBoomerangOptions extends DefaultBoomerangOptions {
         return Optional.empty();
     }
 
-    @Override
-    public boolean isAllocationVal(Val val) {
+    private boolean isAllocationVal(Val val) {
         // Constants: var = <constant>
         if (val.isConstant()) {
             return true;
@@ -119,20 +109,5 @@ public class ExtendedBoomerangOptions extends DefaultBoomerangOptions {
         }
 
         return val.isNewExpr();
-    }
-
-    @Override
-    public int analysisTimeoutMS() {
-        return timeout;
-    }
-
-    @Override
-    public boolean trackStaticFieldAtEntryPointToClinit() {
-        return true;
-    }
-
-    @Override
-    public SparseCFGCache.SparsificationStrategy getSparsificationStrategy() {
-        return strategy;
     }
 }
