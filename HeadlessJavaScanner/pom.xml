@@ -47,6 +47,11 @@
             <artifactId>CryptoAnalysis</artifactId>
             <version>${project.version}</version>
         </dependency>
+        <dependency>
+            <groupId>${project.groupId}</groupId>
+            <artifactId>CryptoAnalysisScopes</artifactId>
+            <version>${project.version}</version>
+        </dependency>
 
         <!-- Boomerang -->
         <dependency>
@@ -62,11 +67,6 @@
         <dependency>
             <groupId>de.fraunhofer.iem</groupId>
             <artifactId>boomerangScope-SootUp</artifactId>
-            <version>${spds.version}</version>
-        </dependency>
-        <dependency>
-            <groupId>de.fraunhofer.iem</groupId>
-            <artifactId>boomerangScope-Opal</artifactId>
             <version>${spds.version}</version>
         </dependency>
 
@@ -118,6 +118,14 @@
 
         <!-- Other dependencies -->
         <dependency>
+            <groupId>org.slf4j</groupId>
+            <artifactId>slf4j-api</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.slf4j</groupId>
+            <artifactId>slf4j-simple</artifactId>
+        </dependency>
+        <dependency>
             <groupId>de.darmstadt.tu.crossing.CrySL</groupId>
             <artifactId>CrySLParser</artifactId>
             <version>${crysl.version}</version>
@@ -133,12 +141,25 @@
             <version>1.4.3</version>
         </dependency>
         <dependency>
+            <groupId>com.google.guava</groupId>
+            <artifactId>guava</artifactId>
+            <version>${guava.version}</version>
+        </dependency>
+        <dependency>
             <groupId>info.picocli</groupId>
             <artifactId>picocli</artifactId>
             <version>4.7.7</version>
         </dependency>
 
         <!-- Test dependencies -->
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter-api</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter-engine</artifactId>
+        </dependency>
         <dependency>
             <groupId>commons-io</groupId>
             <artifactId>commons-io</artifactId>
