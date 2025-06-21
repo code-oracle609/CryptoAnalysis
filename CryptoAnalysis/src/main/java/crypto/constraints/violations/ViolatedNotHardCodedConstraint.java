@@ -21,12 +21,22 @@ import crypto.utils.CrySLUtils;
  */
 public record ViolatedNotHardCodedConstraint(
         ParameterWithExtractedValues parameter, TransformedValue value)
-        implements IViolatedConstraint {
+        implements ViolatedConstraint {
 
     @Override
     public String getErrorMessage() {
-        // TODO Improve the error message
         return CrySLUtils.getIndexAsString(parameter.index())
+                + " @ "
+                + parameter.statement()
+                + " should never be hard coded";
+    }
+
+    @Override
+    public String getSimplifiedMessage(int depth) {
+        return "\n"
+                + "\t".repeat(depth)
+                + "|- "
+                + CrySLUtils.getIndexAsString(parameter.index())
                 + " @ "
                 + parameter.statement()
                 + " should never be hard coded";
